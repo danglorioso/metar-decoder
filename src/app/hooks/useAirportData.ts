@@ -50,7 +50,7 @@ export function useAirportData(): AirportData {
           if (columns.length >= 6) {
             const airport: Airport = {
               iata: columns[0] || '',
-              icao: columns[1] || '',
+              icao: (columns[1] || '').toUpperCase(), // Some rows are lowercase
               name: columns[2] || '',
               country: columns[3] || '',
               city: columns[4] || '',
