@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# generated from public/airports.csv by scripts/generate-icao-codes.mjs
+/src/app/api/fetchMetar/icaoCodes.json
