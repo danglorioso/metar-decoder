@@ -1,6 +1,7 @@
 import icaoCodes from "./icaoCodes.json";
 
 const KNOWN_ICAO_CODES = new Set<string>(icaoCodes);
+const UPSTREAM_TIMEOUT_MS = 8_000;
 
 const CACHE_METAR = "public, s-maxage=600, stale-while-revalidate=600";
 const CACHE_NO_METAR = "public, s-maxage=300";
@@ -32,6 +33,7 @@ export async function GET(req: Request) {
   try {
     const response = await fetch(
       `https://aviationweather.gov/api/data/metar?ids=${icao}&format=json`,
+      { signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS) },
     );
     if (!response.ok) {
       throw new Error(`aviationweather.gov responded with ${response.status}`);
