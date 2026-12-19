@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --turbopack",
-    "build": "next build",
+    "generate:icao": "node scripts/generate-icao-codes.mjs",
+    "dev": "npm run generate:icao && next dev --turbopack",
+    "build": "npm run generate:icao && next build",
     "start": "next start",
     "lint": "next lint"
   },
